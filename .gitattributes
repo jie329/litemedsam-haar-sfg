@@ -1,0 +1,5 @@
+# Keep the audited working-tree bytes independent of local core.autocrlf.
+* text=auto eol=lf
+EXPERIMENTS.md text eol=lf
+paper/P6_INPUTS.json text eol=crlf
+paper/REPRODUCIBILITY_MANIFEST.md text eol=crlf

@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "models": [
+    "baseline2",
+    "p3_no_gate",
+    "p3_sfg",
+    "p3_ll_no_gate",
+    "p3_ll_spatial",
+    "p3_ll_channel",
+    "p3_with_ll",
+    "p3_pu_with_ll"
+  ],
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "jobs": [
+    {
+      "stage": 2,
+      "mode": "p3_pu_with_ll",
+      "seed": 42
+    },
+    {
+      "stage": 2,
+      "mode": "p3_pu_with_ll",
+      "seed": 123
+    },
+    {
+      "stage": 2,
+      "mode": "p3_pu_with_ll",
+      "seed": 2026
+    },
+    {
+      "stage": 3,
+      "mode": "p3_ll_no_gate",
+      "seed": 123
+    },
+    {
+      "stage": 3,
+      "mode": "p3_ll_no_gate",
+      "seed": 2026
+    },
+    {
+      "stage": 4,
+      "mode": "p3_ll_channel",
+      "seed": 123
+    },
+    {
+      "stage": 4,
+      "mode": "p3_ll_channel",
+      "seed": 2026
+    },
+    {
+      "stage": 5,
+      "mode": "p3_no_gate",
+      "seed": 123
+    },
+    {
+      "stage": 5,
+      "mode": "p3_no_gate",
+      "seed": 2026
+    },
+    {
+      "stage": 5,
+      "mode": "p3_ll_spatial",
+      "seed": 123
+    },
+    {
+      "stage": 5,
+      "mode": "p3_ll_spatial",
+      "seed": 2026
+    }
+  ],
+  "selection": "Earliest maximum validation Dice. No test-based changes to model, threshold or training. One test pass after locking each selected checkpoint and configuration.",
+  "initialization": "Native initialization for all training runs. No Haar rotation of the spatial projection. Mixed precision and coordinate-wise optimization may affect outcomes.",
+  "history": "13 local runs from the frozen 30-run ledger. HF only seed 42 uses a separately recorded supplementary decomposition of the locked checkpoint. P6 families remain unchanged.",
+  "summary": "Per seed, equal weight per image in each subset then equal weight per dataset for aggregate scores. Report the three scores, arithmetic mean and sample SD (ddof=1).",
+  "metrics": [
+    "dice",
+    "iou",
+    "hd95",
+    "nsd"
+  ],
+  "pairing": "Within each model average the three seed scores per (subset, image), then subtract right from left. Pool images with equal weight. Positive differences favor the left for Dice and the right for HD95.",
+  "pools": {
+    "Kvasir": 100,
+    "CVC-ClinicDB": 62,
+    "CVC-300": 60,
+    "CVC-ColonDB": 380,
+    "ETIS-LaribPolypDB": 196,
+    "外部三集": 636,
+    "全五集": 798
+  },
+  "endpoints": [
+    "dice",
+    "hd95"
+  ],
+  "test": "Two-sided paired Wilcoxon signed rank, method auto, no continuity correction, round differences to 12 decimals, discard zeros for ranks, retain zeros in median. All-zero differences give p=1. Holm within each family, alpha=0.05. Report every test. No overall error guarantee across families.",
+  "limits": "Image-level inference conditional on these checkpoints. Frames may be correlated within videos or patients. No inference about seed variance, equivalence or single mechanisms.",
+  "families": {
+    "P7-A": {
+      "scope": "prospectively specified basis comparison on previously evaluated benchmarks",
+      "n": 14,
+      "contrasts": {
+        "A1": [
+          "p3_with_ll",
+          "p3_pu_with_ll"
+        ]
+      }
+    },
+    "P7-B": {
+      "scope": "Exploratory multi-seed extension after inspecting seed 42 results",
+      "n": 84,
+      "contrasts": {
+        "B1": [
+          "p3_sfg",
+          "p3_no_gate"
+        ],
+        "B2": [
+          "p3_with_ll",
+          "p3_ll_no_gate"
+        ],
+        "B3": [
+          "p3_ll_no_gate",
+          "p3_no_gate"
+        ],
+        "B4": [
+          "p3_ll_channel",
+          "p3_ll_no_gate"
+        ],
+        "B5": [
+          "p3_with_ll",
+          "p3_ll_channel"
+        ],
+        "B6": [
+          "p3_ll_spatial",
+          "p3_ll_no_gate"
+        ]
+      }
+    }
+  },
+  "interactions": {
+    "I_SC": {
+      "p3_with_ll": 1,
+      "p3_ll_spatial": -1,
+      "p3_ll_channel": -1,
+      "p3_ll_no_gate": 1
+    },
+    "I_LG": {
+      "p3_with_ll": 1,
+      "p3_ll_no_gate": -1,
+      "p3_sfg": -1,
+      "p3_no_gate": 1
+    }
+  },
+  "interaction_reporting": "Linear contrasts within each seed, then descriptive mean and sample SD. No significance tests. LL inclusion also changes projection width."
+}

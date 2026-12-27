@@ -1,0 +1,10 @@
+# Install a matching CUDA torch/torchvision wheel pair first (see README).
+torch>=2.4
+torchvision>=0.19
+timm==0.9.16
+numpy>=1.26
+scipy>=1.11
+Pillow>=10.1
+PyYAML>=6
+matplotlib>=3.8
+# Optional profiling only: ultralytics-thop

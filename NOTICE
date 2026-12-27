@@ -1,0 +1,8 @@
+Semantic gating of four-band Haar features for prompt-free polyp segmentation
+Copyright 2026 Jie Kai
+
+The original software in this repository is licensed under Apache-2.0.
+The upstream bowang-lab/MedSAM code is licensed under Apache-2.0.
+Kvasir-SEG, CVC-ClinicDB, CVC-300, CVC-ColonDB and ETIS-LaribPolypDB
+remain subject to their respective providers' academic use and licensing
+terms. This repository does not redistribute the original datasets.

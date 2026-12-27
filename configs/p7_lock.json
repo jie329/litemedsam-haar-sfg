@@ -1,0 +1,29 @@
+{
+  "registered_utc": "2026-12-26T10:21:17.792574+00:00",
+  "sha256": {
+    "configs/p3_ll_channel_s123.yaml": "613a28bd1ae466c59e363a83258c0ea151a66c5fe36b2218198223dbaeb633c5",
+    "configs/p3_ll_channel_s2026.yaml": "8f9239c58e95b937136eaade8e7ed36ee6505a855ea35961595d5114abf60358",
+    "configs/p3_ll_no_gate_s123.yaml": "e805eaaaf003a10bd6f7e1221bb6ccf68513d6704c761fe04f3636eb9b384e56",
+    "configs/p3_ll_no_gate_s2026.yaml": "ff21a6cdfb608ad3d66a1d3698ce6248a20d3fd530c58a037e1e59e11b104163",
+    "configs/p3_ll_spatial_s123.yaml": "5ced387ffcbe03c456053ea583245ba507110702247c7f17df89c5064bacabe6",
+    "configs/p3_ll_spatial_s2026.yaml": "56c1b31829bffb24fd1d0de7fafd32b04cfea40ebf1950160d5d6bd226e3bd57",
+    "configs/p3_no_gate_s123.yaml": "0df93d44d82f439648aae9ea20fa842181652b33b0f93b2c5e4fe9b701f86db2",
+    "configs/p3_no_gate_s2026.yaml": "e4e20d46e77a47ea80199f375b76fd623cd4dffc59a94f84cb28fe1e3ec561a3",
+    "configs/p3_pu_with_ll_s123.yaml": "869854461a0de0d009ffc37eabb01635499875ca8ee045cf439e58e7e0b3c2f1",
+    "configs/p3_pu_with_ll_s2026.yaml": "5307b5de56a2e15836549e571dfc569bcd9ee9eb632f80a039ed737679f88999",
+    "configs/p3_pu_with_ll_s42.yaml": "9ca3e3a76a93f14d61139f5e6088611abfe7a26f08fdf1888ffffe4d1d49542b",
+    "configs/p3_with_ll_s123.yaml": "22ddf3616811d5dace9a41fb48f32bc3510e24b44122a420fcb8e592ec40f9e2",
+    "configs/p7_plan.json": "667982f6f0b5d445f77e666b388e91f4399982a6c355dd30098596240035ae30",
+    "outputs/p6/SHA256SUMS": "33262570822a0e75ed5e8384eca4d3d768ac5bb773e640cfe99573b21f5d1c1a",
+    "outputs/p7/hf_only_s42/metadata.json": "da003ef71c88bee278765a809c58229192cf020c5c5b8b6ea7bcded81b91edaa",
+    "outputs/p7/hf_only_s42/test_per_image.csv": "b3f13e5e47f961853cf4a7b78d06257cf4646946eb6f7d003c3a0d061f48ff26",
+    "paper/P6_INPUTS.json": "79159536fb3e497cc218f433ce1116d38283c30f05d5eb31597e0375a83bd036"
+  },
+  "source_sha256": "2dfa40376d2671221ce32c133e16331f9afb584fee66ae143b7a189dd601ef8e",
+  "splits": {
+    "md5_report.json": "fb4a286079cbf31941664ced840a4481ef6a0e76650dcc93d334cd1a51956fde",
+    "train.csv": "47f0a7f3d4fb48149122bbfab8e1b374dfd5f51465e0645245ab27255f547a8d",
+    "val.csv": "cb3d8d7e4dfafd7ea91688da788d017e14578b0b0dd6150bf92b913ce871517b"
+  },
+  "weights": "79d8c9dca6db4d69d3f905579e5250af05e859fff9c1f543e89a513c3028ce76"
+}

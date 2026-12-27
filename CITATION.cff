@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+type: software
+message: "If you use this software, please cite it and report the Git commit used."
+title: "Semantic gating of grid-aligned shallow features for prompt-free polyp segmentation: Haar subbands and spatial rearrangement"
+authors:
+  - given-names: Jie
+    family-names: Kai
+    affiliation: "School of Medical Technology and Engineering, Henan University of Science and Technology"
+    orcid: "https://orcid.org/0009-0004-7219-8981"
+repository-code: "https://github.com/jie329/litemedsam-haar-sfg.git"
+url: "https://github.com/jie329/litemedsam-haar-sfg"
+license: Apache-2.0
+keywords:
+  - Colonoscopy
+  - polyp segmentation
+  - Haar wavelets
+  - spatial rearrangement
+  - semantic gating
+  - low-rank adaptation
