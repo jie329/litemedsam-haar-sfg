@@ -3,3 +3,4 @@
 EXPERIMENTS.md text eol=lf
 paper/P6_INPUTS.json text eol=crlf
 paper/REPRODUCIBILITY_MANIFEST.md text eol=crlf
+splits/* -text

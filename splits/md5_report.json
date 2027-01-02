@@ -1,0 +1,42 @@
+{
+  "seed": 42,
+  "synthetic": false,
+  "train_pool": 1450,
+  "train": 1305,
+  "val": 145,
+  "train_val_duplicates": [],
+  "test_subsets": {
+    "Kvasir": {
+      "status": "checked",
+      "count": 100,
+      "rgb_matches": 0,
+      "file_matches": 0
+    },
+    "CVC-ClinicDB": {
+      "status": "checked",
+      "count": 62,
+      "rgb_matches": 0,
+      "file_matches": 0
+    },
+    "CVC-300": {
+      "status": "checked",
+      "count": 60,
+      "rgb_matches": 0,
+      "file_matches": 0
+    },
+    "CVC-ColonDB": {
+      "status": "checked",
+      "count": 380,
+      "rgb_matches": 0,
+      "file_matches": 0
+    },
+    "ETIS-LaribPolypDB": {
+      "status": "checked",
+      "count": 196,
+      "rgb_matches": 0,
+      "file_matches": 0
+    }
+  },
+  "train_test_duplicates": [],
+  "status": "checked"
+}

@@ -25,6 +25,8 @@ The mixed schedule shares the local seed-42 checkpoints. The prompted B0 profile
 | Goal | Entry point | Required inputs |
 |---|---|---|
 | Inspect the 30-run P6 archive | [run-by-run manifest](paper/REPRODUCIBILITY_MANIFEST.md), [original register in Chinese](EXPERIMENTS.md) | This checkout |
+| Inspect the fixed training and validation split | [Split manifests and overlap report](splits/) | This checkout |
+| Audit repeated frames and replay the five sensitivity analyses | [Audit script](paper/dedup_sensitivity.py), [offline tests](tests/test_dedup_sensitivity.py) | Original images and masks for the audit, plus archived scores for the full analysis |
 | Inspect P7 contrasts, run order and input digests | [Analysis plan](configs/p7_plan.json), [input lock](configs/p7_lock.json), [basis checks](tests/test_p7_basis.py), [pipeline tests](tests/test_p7_pipeline.py) | This checkout |
 | Check seed isolation, metric export and paired statistics | [Fixture-based tests](tests/test_multiseed.py) | Python dependencies and the pinned upstream code |
 | Replicate training and evaluate a new checkpoint | [Training](train_baseline.py), [evaluation](eval_test.py), [configurations](configs/) | CUDA GPU, licensed data and pretrained weights |
@@ -87,6 +89,7 @@ Check that the last command prints the [pinned upstream revision](https://github
 
 ```powershell
 & $py -B -m unittest discover -s tests -p test_multiseed.py -v
+& $py -B -m unittest discover -s tests -p test_dedup_sensitivity.py -v
 ```
 
 ## Obtain and verify inputs
@@ -108,15 +111,21 @@ Compare **all three** digests before continuing. The importer records archive ha
 
 ### Prepare the holdout once
 
-Use the next block only in a fresh workspace. With an existing audited split, skip directly to the read-only verification block. Never overwrite the original split or regenerate it for another training seed.
+The tracked [train.csv](splits/train.csv) and [val.csv](splits/val.csv) list each image and mask by relative path with file and pixel fingerprints. [md5_report.json](splits/md5_report.json) records the seed-42 overlap checks. Git preserves the original CRLF bytes for all three files. The manifests contain no images or masks.
+
+Use the next block only in a fresh workspace. The importer creates `data/splits/pranet_inventory.json`. Copy the three reference files into that directory without re-encoding them. With an existing audited split, skip directly to read-only verification.
 
 ```powershell
 if (Test-Path -LiteralPath data/splits) {
     throw 'Existing split directory. Verify it without rebuilding.'
 } else {
-    & $py scripts/verify_pranet.py --archives work && & $py scripts/prepare_splits.py --seed 42
+    & $py -B scripts/verify_pranet.py --archives work
+    if ($LASTEXITCODE -ne 0) { throw 'Archive verification failed.' }
+    Copy-Item -LiteralPath splits/train.csv,splits/val.csv,splits/md5_report.json -Destination data/splits/ -ErrorAction Stop
 }
 ```
+
+To generate the split independently, run `& $py -B scripts/prepare_splits.py --seed 42` **in place of the copy step** in a separate clean checkout after importing the archives. Keep the split fixed across training seeds. Compare the files with the digests below.
 
 ```text
 data/
@@ -245,6 +254,26 @@ For an analysis copy with all 24 completed local runs, the following command reb
 The [summary script](scripts/summarize_p7.py) reads the 13 original local entries and verifies 11 additional receipts. It writes `summary.csv`, `interactions.csv`, `P7-A.csv`, `P7-B.csv` and `manifest.json`. The post-hoc sensitivity analysis is separate. For independent training without the archived records, use the individual YAML files with the training and evaluation commands above. Keep the resulting checkpoints and scores under their own identifiers.
 
 ## Recompute statistics from existing records
+
+### Repeated-frame audit and post-hoc sensitivity analysis
+
+The [audit script](paper/dedup_sensitivity.py) reads the tracked split files and the original PraNet distribution under `data/`. It checks the full image and mask inventory against the P6 digest. It compares file bytes, native-resolution RGB pixels, binary masks and frame–mask pairs. Dimensions are part of each decoded fingerprint. The binary threshold is zero for 0/1 masks and 127 otherwise. The script checks matching bytes directly.
+
+For the frame audit alone, run the following without weights, predictions or a GPU.
+
+```powershell
+& $py -B paper/dedup_sensitivity.py --inventory-only --out work/frame_audit
+```
+
+The six CSVs list the inventory, duplicate counts and members, distinct mask variants, representatives and pool sizes. The full replay additionally requires the original local run configurations and per-image scores identified by the P6 ledger, the separate HF only scores, and the P7 receipts, score files and formal comparison tables with their manifest. These private inputs are excluded from the release.
+
+```powershell
+& $py -B paper/dedup_sensitivity.py --out work/verify_dedup
+```
+
+Use a new or empty output directory. The script checks all 24 sets of scores, reproduces the 98 formal tests before comparison and repeats both families under the five rules described in [Repeated frames and sensitivity](#repeated-frames-and-sensitivity). `all_analyses.csv` contains all 588 tests. `P7-A.csv` and `P7-B.csv` in this directory use global RGB representatives. The `_pair` files use global frame–mask representatives. `significance_counts.csv` and `decision_changes.csv` compare each policy with the original tests. The B5 files report median ties and signed Dice ranks for the contrast called C5 in the article. `input_digests.csv` identifies the score files. The script never reads the archived post-hoc tables or writes into P6 or P7.
+
+### Earlier comparisons
 
 These commands use saved scores without model inference. The local P4-B script requires the locked splits, LiteMedSAM initialization, and nine completed runs directly under `runs/`. This example obtains their identifiers from the original ledger. For a new replication, supply your own nine directories to `--runs`.
 
